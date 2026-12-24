@@ -115,12 +115,17 @@ function renderOwners(owners) {
 
 function renderListings(listings) {
   const node = document.querySelector('#admin-listings');
+  const listingTypes = [['', 'Unknown'], ['Boys', 'Boys PG'], ['Girls', 'Girls PG'], ['Co-living', 'Co-living PG']];
+  const verificationStates = [['unverified', 'Normal / unverified'], ['in_review', 'In review'], ['verified', 'Verified PG'], ['stale', 'Needs refresh']];
+  const availabilityStates = [['needs_confirmation', 'Needs confirmation'], ['available', 'Available'], ['unavailable', 'Unavailable'], ['unknown', 'Unknown']];
+  function options(list, current) { return list.map(function (option) { return '<option value="' + esc(option[0]) + '"' + (String(current || '') === option[0] ? ' selected' : '') + '>' + option[1] + '</option>'; }).join(''); }
   node.innerHTML = listings.length ? listings.map(function (item) {
     const approved = item.approval_status === 'approved' && item.is_published;
     const action = approved ? '<button class="btn btn-small btn-ghost" data-listing-action="rejected" data-id="' + item.id + '">Unpublish</button>' : '<button class="btn btn-small btn-primary" data-listing-action="approved" data-id="' + item.id + '">Approve</button>';
-    return '<div class="compact-row"><div><strong>' + esc(item.name) + '</strong><small>' + esc(item.area) + ' · ₹' + money(item.monthly_rent) + ' · ' + Number(item.available_beds || 0) + ' beds</small><small>Status: ' + esc(item.approval_status || 'pending') + (item.is_published ? ' · Published' : ' · Hidden') + '</small></div><div class="row-actions">' + action + '</div></div>';
+    return '<div class="compact-row"><div><strong>' + esc(item.name) + '</strong><small>' + esc(item.area) + ' · ₹' + money(item.monthly_rent) + ' · ' + Number(item.available_beds || 0) + ' beds</small><small>Approval: ' + esc(item.approval_status || 'pending') + (item.is_published ? ' · Published' : ' · Hidden') + ' · Last checked: ' + dateText(item.last_verified_at) + '</small><div class="listing-meta-controls"><label>Category<select class="admin-listing-meta" data-field="listing_type" data-id="' + item.id + '">' + options(listingTypes, item.listing_type) + '</select></label><label>Verification<select class="admin-listing-meta" data-field="verification_status" data-id="' + item.id + '">' + options(verificationStates, item.verification_status || 'unverified') + '</select></label><label>Availability<select class="admin-listing-meta" data-field="availability_status" data-id="' + item.id + '">' + options(availabilityStates, item.availability_status || 'unknown') + '</select></label></div></div><div class="row-actions">' + action + '</div></div>';
   }).join('') : '<div class="empty-state">No PG listings submitted yet.</div>';
   node.querySelectorAll('[data-listing-action]').forEach(function (button) { button.addEventListener('click', function () { updateListing(button.dataset.id, button.dataset.listingAction); }); });
+  node.querySelectorAll('.admin-listing-meta').forEach(function (select) { select.addEventListener('change', function () { updateListingMeta(select.dataset.id, select.dataset.field, select.value); }); });
 }
 
 function renderEnquiries(enquiries) {
@@ -145,6 +150,16 @@ async function updateListing(id, status) {
   const approved = status === 'approved';
   const result = await db.from('pg_listings').update({ approval_status: status, is_published: approved, is_active: approved }).eq('id', id);
   if (result.error) return setNotice(result.error.message, true);
+  await refreshAdmin();
+}
+
+async function updateListingMeta(id, field, value) {
+  const patch = {};
+  patch[field] = value || null;
+  if (field === 'verification_status' && value === 'verified') patch.last_verified_at = new Date().toISOString();
+  const result = await db.from('pg_listings').update(patch).eq('id', id);
+  if (result.error) return setNotice(result.error.message, true);
+  setNotice('Listing ' + field.replace('_', ' ') + ' updated.', false);
   await refreshAdmin();
 }
 
