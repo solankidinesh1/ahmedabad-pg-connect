@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find verified PG accommodation for students and working professionals in Ahmedabad.">
+  <meta property="og:title" content="Ahmedabad PG Connect">
+  <meta property="og:description" content="Find your perfect PG in Ahmedabad.">
+  <title>Ahmedabad PG Connect | Find Your Perfect PG</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/">
+        <span class="brand-mark">⌂</span>
+        <span><strong>Ahmedabad</strong><b>PG Connect</b><small>Find • Stay • Grow</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="#search">Find a PG</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="/owner.html">PG Owner</a>
+        <a class="nav-admin" href="/admin.html">Admin</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> Live vacancy discovery for Ahmedabad</div>
+          <h1>Find your perfect <span>PG</span> in Ahmedabad.</h1>
+          <p>Search verified, available PG options for students and working professionals. Get matched, schedule a visit and connect with Ahmedabad PG Connect first.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#search">Explore available PGs <span>→</span></a>
+            <a class="btn btn-ghost" href="#how-it-works">How it works</a>
+          </div>
+          <div class="trust-row"><span>✓ Owner-approved listings</span><span>✓ Clear rent details</span><span>✓ Local support</span></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-top"><span class="status-pill"><i></i> Availability updated regularly</span><span>Ahmedabad</span></div>
+          <div class="hero-illustration"><div class="skyline skyline-one"></div><div class="skyline skyline-two"></div><div class="sun"></div><div class="house-shape"><span></span><span></span><span></span></div></div>
+          <div class="hero-card-bottom"><div><small>One simple enquiry</small><strong>Multiple suitable options</strong></div><span class="round-arrow">↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="search" class="search-section">
+      <div class="container">
+        <div class="section-heading compact"><div><span class="eyebrow">Search live partner inventory</span><h2>Find a PG near you</h2></div><button id="use-location" class="text-button">Use my location ↗</button></div>
+        <form id="search-form" class="search-panel">
+          <label class="search-field wide"><span>⌕</span><input id="search-input" name="search" placeholder="Search area, college, office or landmark" autocomplete="off"></label>
+          <label class="search-field"><small>For</small><select name="gender"><option value="Any">Anyone</option><option value="Boys">Boys PG</option><option value="Girls">Girls PG</option></select></label>
+          <label class="search-field"><small>Budget</small><select name="maxRent"><option value="">Any budget</option><option value="7000">Up to ₹7,000</option><option value="10000">Up to ₹10,000</option><option value="15000">Up to ₹15,000</option></select></label>
+          <label class="search-field"><small>Sharing</small><select name="sharing"><option value="Any">Any sharing</option><option value="Single">Single</option><option value="Double">Double</option><option value="Triple">Triple</option></select></label>
+          <button class="btn btn-primary search-button" type="submit">Search PGs</button>
+        </form>
+        <div class="filter-row"><button class="filter-chip active" data-radius="">All Ahmedabad</button><button class="filter-chip" data-radius="1">Within 1 km</button><button class="filter-chip" data-radius="3">Within 3 km</button><button class="filter-chip" data-radius="5">Within 5 km</button><label class="food-toggle"><input type="checkbox" id="food-filter"> Food available</label></div>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div class="container">
+        <div class="results-toolbar"><div><span class="eyebrow">Partner PGs</span><h2 id="results-title">Available options</h2></div><div class="view-switch"><button class="view-button active" data-view="list">▤ List</button><button class="view-button" data-view="map">⌖ Map</button></div></div>
+        <div id="search-message" class="notice hidden"></div>
+        <div id="results-layout" class="results-layout"><div id="listing-grid" class="listing-grid"></div><div id="map" class="map-panel"><div class="map-placeholder"><span>⌖</span><strong>Map view</strong><p>Add a Google Maps browser key in appsettings.json to enable the interactive map. Your PG database search already works without it.</p></div></div></div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="steps-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">A simpler PG search</span><h2>From search to move-in</h2></div><p>We help you compare real options and take the next step with confidence.</p></div><div class="steps-grid"><article><span>01</span><h3>Tell us what you need</h3><p>Share your area, budget, sharing preference and move-in date.</p></article><article><span>02</span><h3>Compare suitable PGs</h3><p>See available partner listings and ask questions before visiting.</p></article><article><span>03</span><h3>Visit and decide</h3><p>Request a callback or visit. The owner receives your enquiry through us.</p></article></div></div></section>
+
+    <section class="owner-cta"><div class="container owner-cta-inner"><div><span class="eyebrow">Have vacant beds?</span><h2>PG owners, turn availability into genuine enquiries.</h2><p>Submit your property for review. There is no public owner phone exposure by default.</p></div><a class="btn btn-light" href="/owner.html">Partner with us →</a></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-grid"><div><a class="brand footer-brand" href="/"><span class="brand-mark">⌂</span><span><strong>Ahmedabad</strong><b>PG Connect</b><small>Find • Stay • Grow</small></span></a><p class="footer-note">Local PG discovery and referral support for Ahmedabad.</p></div><div><h4>Explore</h4><a href="#search">Find a PG</a><a href="/owner.html">PG owner portal</a><a href="#how-it-works">How it works</a></div><div><h4>Contact</h4><a id="footer-phone" href="tel:+918758870366">Call Ahmedabad PG Connect</a><a id="footer-whatsapp" href="https://wa.me/918758870366">WhatsApp enquiry</a><a id="footer-instagram" href="https://www.instagram.com/ahmedabad_pg_connect/" target="_blank" rel="noreferrer">Instagram</a></div></div><div class="container footer-bottom"><span>© 2026 Ahmedabad PG Connect</span><span>Privacy • Terms • Transparent referrals</span></div></footer>
+
+  <div id="listing-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-backdrop" data-close-modal></div><div class="modal-card"><button class="modal-close" data-close-modal aria-label="Close">×</button><div id="modal-content"></div></div></div>
+  <div id="enquiry-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="enquiry-title"><div class="modal-backdrop" data-close-enquiry></div><div class="modal-card form-modal"><button class="modal-close" data-close-enquiry aria-label="Close">×</button><span class="eyebrow">Connect with us first</span><h2 id="enquiry-title">Send an enquiry</h2><p class="muted">We will contact you with availability and next steps.</p><form id="enquiry-form" class="form-grid"><input type="hidden" name="listingId"><label>Full name<input name="studentName" required></label><label>Mobile number<input name="mobile" inputmode="tel" required></label><label>WhatsApp number<input name="whatsapp" inputmode="tel"></label><label>Email <span>(optional)</span><input name="email" type="email"></label><label>Preferred area<input name="preferredArea"></label><label>Gender<select name="gender"><option>Boys</option><option>Girls</option><option>Any</option></select></label><label>Occupation<select name="occupation"><option>Student</option><option>Working Professional</option><option>Other</option></select></label><label>Budget<input name="budget" type="number" min="0" placeholder="Monthly budget"></label><label>Sharing<select name="sharing"><option>Any</option><option>Single</option><option>Double</option><option>Triple</option></select></label><label>Move-in date<input name="moveInDate" type="date"></label><label class="full">Additional requirements<textarea name="additionalRequirements" rows="3"></textarea></label><label class="consent full"><input type="checkbox" name="consent" required> I agree that Ahmedabad PG Connect may contact me about PG options and share my requirement with relevant partner owners.</label><div class="full form-actions"><button class="btn btn-primary" type="submit">Submit enquiry</button><button class="btn btn-ghost" type="button" data-close-enquiry>Cancel</button></div><div id="enquiry-result" class="full"></div></form></div></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

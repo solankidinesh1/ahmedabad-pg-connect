@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+src/AhmedabadPgConnect.Web/App_Data/data.json
