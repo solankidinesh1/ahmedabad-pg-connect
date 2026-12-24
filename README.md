@@ -1,65 +1,79 @@
 # Ahmedabad PG Connect
 
-Runnable first MVP for Ahmedabad PG Connect.
+Live, free-tier-first PG accommodation marketplace for Ahmedabad.
 
-## Current capabilities
+## Live URLs
 
-- Public, mobile-first student portal
-- Search by area, gender, budget, sharing and food availability
-- Distance filtering after browser location permission
-- PG detail modal and enquiry form
-- Enquiry persistence in `src/AhmedabadPgConnect.Web/App_Data/data.json`
-- Owner registration and cookie-authenticated owner portal
-- Owner PG listing submission for admin review
-- Super Admin login, enquiry pipeline, listing approval and owner queue
-- Configurable business contact details through `appsettings.json`
-- Google Maps marker hook when `GoogleMaps:BrowserApiKey` is configured
+- Public student portal: https://solankidinesh1.github.io/ahmedabad-pg-connect/
+- PG owner portal: https://solankidinesh1.github.io/ahmedabad-pg-connect/owner.html
+- Super Admin portal: https://solankidinesh1.github.io/ahmedabad-pg-connect/admin.html
+- Source repository: https://github.com/solankidinesh1/ahmedabad-pg-connect
 
-## Run locally
+## Current architecture
 
-The current machine has the .NET 9 SDK, so the MVP targets `net9.0` for immediate execution. Upgrade the target to `net10.0` after installing the .NET 10 SDK before production deployment.
+- Frontend hosting: GitHub Pages from the [main` branch
+- Frontend: HTML5, CSS3, Bootstrap-compatible responsive styles and vanilla JavaScript
+- Authentication and database: Supabase Auth and PostgreSQL on the free tier
+- Browser client configuration: [supabase-config.js` with the public anon key only
+- Public data rule: only admin-approved, active and published PG listings are shown
+- Enquiries: saved to Supabase with a generated public enquiry code and consent flag
+- Owner access: Supabase Auth plus owner profile role and row-level policies
+- Admin access: Supabase Auth plus the [admin` role and admin-only row-level policies
 
-```powershell
-dotnet run --project .\src\AhmedabadPgConnect.Web\AhmedabadPgConnect.Web.csproj --urls http://localhost:5075
+## Portals
+
+### Student portal
+
+- Search active partner PG listings by area, budget, gender, sharing and food availability
+- Use browser location for distance sorting when permission is granted
+- View approved listing details and contact Ahmedabad PG Connect first
+- Submit an enquiry without creating a student account
+
+### PG owner portal
+
+- Register and sign in with Supabase Auth
+- Submit PG listings for admin review
+- View the owner’s listings and shared lead inbox
+- Owner phone numbers are not exposed on public listing cards
+
+### Super Admin portal
+
+- Review owner registrations
+- Approve or unpublish PG listings
+- View enquiries and update lead status
+- Update the public business phone, WhatsApp, email and Instagram settings
+
+## One-time Supabase setup
+
+1. Create a Supabase project on the free plan.
+2. Run the checked schema in the Supabase SQL Editor.
+3. Confirm the seed row exists in [business_settings`.
+4. In Supabase Authentication, create the founder account. Do not share the password in chat.
+5. Find that account’s user ID and run this non-destructive role assignment in the SQL Editor:
+
+```sql
+update public.profiles
+set role = 'admin', approval_status = 'approved'
+where id = 'YOUR_AUTH_USER_UUID';
 ```
 
-Open:
+6. Open the Admin portal and sign in with that account.
 
-- Student portal: http://localhost:5075/
-- Owner portal: http://localhost:5075/owner.html
-- Admin portal: http://localhost:5075/admin.html
+Owner registration is available from the Owner portal. New owners and listings remain subject to admin review.
 
-The development admin key is the value of `Admin:Key` in `appsettings.json`. Change it before sharing the site or deploying it.
+## Optional integrations
 
-## Configuration
+- Google Maps interactive tiles require a restricted browser API key and are not enabled in the current free deployment.
+- WhatsApp currently uses click-to-chat with the configured business number. Official WhatsApp Business automation requires approved Meta credentials.
+- Email/SMS notification automation is not claimed as live until provider credentials and a delivery test are configured.
 
-Update `src/AhmedabadPgConnect.Web/appsettings.json` for local development, or use environment variables in production:
+## Security notes
 
-```text
-Admin__Key
-GoogleMaps__BrowserApiKey
-Business__Name
-Business__Phone
-Business__WhatsApp
-Business__Email
-Business__Instagram
-```
+- Never put a Supabase service-role key in this public repository or browser code.
+- Keep all sensitive owner and student information behind Supabase row-level security.
+- Use HTTPS and configure a custom domain only after DNS ownership is confirmed.
+- Do not publish unverified listings, copied property images or invented reviews.
 
-Never commit production admin keys, API keys or messaging credentials.
+## Publishing changes
 
-## Production upgrade required
-
-This MVP intentionally uses a JSON data store so it runs immediately without a local SQL Server installation. Before production use, replace `JsonStore` with an EF Core SQL Server repository and add:
-
-- SQL Server migrations
-- ASP.NET Identity database persistence
-- Owner document storage
-- SignalR or production notification provider
-- Official WhatsApp Business Platform credentials
-- SMTP credentials
-- Google Maps billing and restricted browser/server keys
-- IIS HTTPS deployment
-- Automated backups and monitoring
-- Security and penetration testing
-
-The Google Maps hook never creates PG listings from Google Places. Public search is based only on records stored in the application data store.
+Edit files in GitHub, commit to [main`, and GitHub Pages will rebuild the site. No local SQL Server or IIS installation is required for this online deployment.
