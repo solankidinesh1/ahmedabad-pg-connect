@@ -11,14 +11,14 @@ Live, free-tier-first PG accommodation marketplace for Ahmedabad.
 
 ## Current architecture
 
-- Frontend hosting: GitHub Pages from the [main` branch
-- Frontend: HTML5, CSS3, Bootstrap-compatible responsive styles and vanilla JavaScript
+- Frontend hosting: GitHub Pages from the `main` branch
+- Frontend: HTML5, CSS3, responsive styles and vanilla JavaScript
 - Authentication and database: Supabase Auth and PostgreSQL on the free tier
-- Browser client configuration: [supabase-config.js` with the public anon key only
+- Browser client configuration: `supabase-config.js` with the public anon key only
 - Public data rule: only admin-approved, active and published PG listings are shown
 - Enquiries: saved to Supabase with a generated public enquiry code and consent flag
 - Owner access: Supabase Auth plus owner profile role and row-level policies
-- Admin access: Supabase Auth plus the [admin` role and admin-only row-level policies
+- Admin access: Supabase Auth plus the `admin` role and admin-only row-level policies
 
 ## Portals
 
@@ -33,7 +33,7 @@ Live, free-tier-first PG accommodation marketplace for Ahmedabad.
 
 - Register and sign in with Supabase Auth
 - Submit PG listings for admin review
-- View the owner’s listings and shared lead inbox
+- View the owner's listings and shared lead inbox
 - Owner phone numbers are not exposed on public listing cards
 
 ### Super Admin portal
@@ -47,9 +47,9 @@ Live, free-tier-first PG accommodation marketplace for Ahmedabad.
 
 1. Create a Supabase project on the free plan.
 2. Run the checked schema in the Supabase SQL Editor.
-3. Confirm the seed row exists in [business_settings`.
+3. Confirm the seed row exists in `business_settings`.
 4. In Supabase Authentication, create the founder account. Do not share the password in chat.
-5. Find that account’s user ID and run this non-destructive role assignment in the SQL Editor:
+5. Find that account's user ID and run this non-destructive role assignment in the SQL Editor:
 
 ```sql
 update public.profiles
@@ -76,4 +76,4 @@ Owner registration is available from the Owner portal. New owners and listings r
 
 ## Publishing changes
 
-Edit files in GitHub, commit to [main`, and GitHub Pages will rebuild the site. No local SQL Server or IIS installation is required for this online deployment.
+Edit files in GitHub, commit to the `main` branch, and GitHub Pages will rebuild the site. No local SQL Server or IIS installation is required for this online deployment.
