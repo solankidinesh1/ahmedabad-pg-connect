@@ -192,3 +192,32 @@ function dateText(value) { return value ? new Date(value).toLocaleDateString('en
 function setResult(id, message, error) { const node = document.getElementById(id); if (node) { node.textContent = message; node.classList.toggle('error', !!error); } }
 function setNotice(message, error) { const node = document.querySelector('#admin-notice'); if (node) { node.textContent = message; node.classList.remove('hidden'); node.classList.toggle('error', !!error); } }
 function esc(value) { return String(value == null ? '' : value).replace(/[&<>'"]/g, function (character) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;' })[character]; }); }
+
+
+
+/* Premium admin shell interactions — no business logic changes */
+document.addEventListener('DOMContentLoaded', function () {
+  const body = document.body;
+  const menuToggle = document.querySelector('#admin-menu-toggle');
+  const sidebarCollapse = document.querySelector('#admin-sidebar-collapse');
+  const sidebarLinks = document.querySelectorAll('.admin-nav a');
+  if (menuToggle) {
+    menuToggle.addEventListener('click', function () {
+      const open = body.classList.toggle('admin-sidebar-open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+  }
+  if (sidebarCollapse) {
+    sidebarCollapse.addEventListener('click', function () {
+      body.classList.toggle('admin-sidebar-collapsed');
+    });
+  }
+  sidebarLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      sidebarLinks.forEach(function (item) { item.classList.remove('active'); });
+      link.classList.add('active');
+      body.classList.remove('admin-sidebar-open');
+      if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+});
