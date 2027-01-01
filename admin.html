@@ -1,1 +1,123 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Super Admin | Ahmedabad PG Connect</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="portal-extra.css"></head><body class="portal-body admin-body"><header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">⌂</span><span><strong>Ahmedabad</strong><b>PG Connect</b><small>Super admin</small></span></a><nav class="main-nav"><a href="index.html">Student portal</a><a href="owner.html">Owner portal</a></nav></div></header><main class="portal-shell container"><section id="admin-login" class="admin-login"><div><span class="eyebrow">Private control panel</span><h1>Run the PG Connect operation.</h1><p>Use your Supabase admin account to manage owners, listings and enquiries.</p></div><form id="admin-login-form" class="auth-panel"><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label><button class="btn btn-primary" type="submit">Enter dashboard</button><div id="admin-login-result" class="form-result"></div></form></section><section id="admin-dashboard" class="hidden"><div class="portal-heading"><div><span class="eyebrow">Super Admin</span><h1>Business control panel</h1></div><div class="portal-actions"><button id="refresh-admin" class="btn btn-ghost" type="button">Refresh</button><button id="admin-logout" class="btn btn-ghost" type="button">Log out</button></div></div><div id="admin-notice" class="notice hidden"></div><div id="admin-stats" class="stat-grid"></div><div class="dashboard-grid admin-grid"><section class="panel"><div class="panel-heading"><div><span class="eyebrow">Conversion pipeline</span><h2>Student enquiries</h2></div><select id="admin-status-filter"><option value="">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="visit_scheduled">Visit scheduled</option><option value="admission_confirmed">Admission confirmed</option><option value="commission_pending">Commission pending</option><option value="commission_paid">Commission paid</option></select></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Student</th><th>Need</th><th>Status</th><th>Created</th><th>Action</th></tr></thead><tbody id="admin-enquiries"></tbody></table></div></section><section class="panel"><div class="panel-heading"><div><span class="eyebrow">Approval queue</span><h2>PG listings</h2></div></div><div id="admin-listings" class="compact-list"></div></section></div><section class="panel"><div class="panel-heading"><div><span class="eyebrow">Partnership pipeline</span><h2>Owner registrations</h2></div></div><div class="table-wrap"><table><thead><tr><th>Owner</th><th>Business</th><th>Contact</th><th>Status</th><th>Created</th><th>Action</th></tr></thead><tbody id="admin-owners"></tbody></table></div></section><section class="panel"><div class="panel-heading"><div><span class="eyebrow">Public contact controls</span><h2>Business settings</h2></div></div><form id="settings-form" class="form-grid"><label>Business phone<input name="business_phone"></label><label>WhatsApp number<input name="whatsapp_number"></label><label>Email<input name="business_email" type="email"></label><label>Instagram URL<input name="instagram_url"></label><div class="full form-actions"><button class="btn btn-primary" type="submit">Save settings</button><div id="settings-result" class="form-result"></div></div></form></section></section></main><footer class="site-footer"><div class="container footer-bottom"><span>Private admin area • Keep credentials secret</span><a href="index.html">Public website</a></div></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="admin.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Private Super Admin control panel for Ahmedabad PG Connect.">
+  <title>Super Admin | Ahmedabad PG Connect</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="portal-extra.css">
+</head>
+<body class="portal-body admin-body">
+  <header class="site-header admin-site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">⌂</span>
+        <span><strong>Ahmedabad</strong><b>PG Connect</b><small>Super admin</small></span>
+      </a>
+      <div class="admin-header-tools">
+        <a class="admin-header-link" href="index.html">Student portal</a>
+        <a class="admin-header-link" href="owner.html">Owner portal</a>
+        <button id="admin-menu-toggle" class="admin-menu-toggle" type="button" aria-label="Open admin navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <section id="admin-login" class="admin-login">
+      <div class="admin-login-copy">
+        <span class="eyebrow">Private control panel</span>
+        <h1>Run the PG Connect operation.</h1>
+        <p>Manage owners, listings and student enquiries from one focused workspace.</p>
+        <div class="admin-login-points">
+          <span><i>✓</i> Live Supabase data</span>
+          <span><i>✓</i> Role-protected access</span>
+          <span><i>✓</i> Clear operational queues</span>
+        </div>
+      </div>
+      <form id="admin-login-form" class="auth-panel admin-login-form">
+        <div class="auth-heading"><span class="eyebrow">Welcome back</span><h2>Sign in to continue</h2><p>Use your approved Super Admin account.</p></div>
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn-primary" type="submit">Enter dashboard <span>→</span></button>
+        <div id="admin-login-result" class="form-result"></div>
+      </form>
+    </section>
+
+    <section id="admin-dashboard" class="hidden admin-dashboard">
+      <aside id="admin-sidebar" class="admin-sidebar" aria-label="Admin navigation">
+        <div class="sidebar-kicker">Workspace</div>
+        <div class="admin-profile-card">
+          <div class="admin-avatar">DS</div>
+          <div class="admin-profile-copy"><strong>Danny Solanki</strong><small>Super Admin</small></div>
+          <span class="presence-dot" aria-label="Online"></span>
+        </div>
+        <nav class="admin-nav">
+          <a class="active" href="#overview"><span class="nav-icon">⌂</span><span class="nav-label">Overview</span></a>
+          <a href="#enquiries"><span class="nav-icon">▤</span><span class="nav-label">Enquiries</span><span class="nav-count">Live</span></a>
+          <a href="#listings"><span class="nav-icon">⌂</span><span class="nav-label">PG listings</span></a>
+          <a href="#owners"><span class="nav-icon">♧</span><span class="nav-label">Owners</span></a>
+          <a href="#settings"><span class="nav-icon">⚙</span><span class="nav-label">Settings</span></a>
+        </nav>
+        <div class="sidebar-footer">
+          <a href="index.html"><span class="nav-icon">↗</span><span>View public site</span></a>
+          <button id="admin-sidebar-collapse" type="button"><span class="nav-icon">‹</span><span>Collapse sidebar</span></button>
+        </div>
+      </aside>
+
+      <div id="overview" class="admin-main">
+        <div class="admin-page-head">
+          <div class="admin-page-copy">
+            <span class="eyebrow">Workspace overview <i class="live-dot"></i></span>
+            <h1>Good day, Danny.</h1>
+            <p>Monitor your PG marketplace from one calm, focused workspace.</p>
+          </div>
+          <div class="portal-actions admin-actions">
+            <button id="refresh-admin" class="btn btn-ghost" type="button"><span class="action-icon">↻</span> Refresh</button>
+            <button id="admin-logout" class="btn btn-dark" type="button">Log out</button>
+          </div>
+        </div>
+
+        <div id="admin-notice" class="notice hidden"></div>
+        <div id="admin-stats" class="stat-grid"></div>
+
+        <div class="admin-insight-strip" aria-label="Operations insights">
+          <div><span class="insight-label">Data source</span><strong>Supabase live sync</strong><small>Updates when you refresh the workspace</small></div>
+          <div><span class="insight-label">Operating mode</span><strong>Referral operations</strong><small>Owners, listings and enquiries in one view</small></div>
+          <div><span class="insight-label">Public contact</span><strong>Ahmedabad PG Connect</strong><small>Keep every student conversation traceable</small></div>
+        </div>
+
+        <div class="dashboard-grid admin-grid">
+          <section id="enquiries" class="panel admin-panel">
+            <div class="panel-heading">
+              <div><span class="eyebrow">Conversion pipeline</span><h2>Student enquiries</h2><p class="panel-subtitle">Prioritise follow-ups and keep every lead moving.</p></div>
+              <div class="panel-heading-actions"><span class="table-context">Live queue</span><select id="admin-status-filter" aria-label="Filter enquiries by status"><option value="">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="visit_scheduled">Visit scheduled</option><option value="admission_confirmed">Admission confirmed</option><option value="commission_pending">Commission pending</option><option value="commission_paid">Commission paid</option></select></div>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>ID</th><th>Student</th><th>Need</th><th>Status</th><th>Created</th><th>Action</th></tr></thead><tbody id="admin-enquiries"></tbody></table></div>
+          </section>
+
+          <section id="listings" class="panel admin-panel">
+            <div class="panel-heading"><div><span class="eyebrow">Approval queue</span><h2>PG listings</h2><p class="panel-subtitle">Review availability before it reaches students.</p></div><span class="panel-badge">Moderation</span></div>
+            <div id="admin-listings" class="compact-list"></div>
+          </section>
+        </div>
+
+        <section id="owners" class="panel admin-panel">
+          <div class="panel-heading"><div><span class="eyebrow">Partnership pipeline</span><h2>Owner registrations</h2><p class="panel-subtitle">Approve reliable partners and keep the network healthy.</p></div><span class="panel-badge">Partner CRM</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Owner</th><th>Business</th><th>Contact</th><th>Status</th><th>Created</th><th>Action</th></tr></thead><tbody id="admin-owners"></tbody></table></div>
+        </section>
+
+        <section id="settings" class="panel admin-panel">
+          <div class="panel-heading"><div><span class="eyebrow">Public contact controls</span><h2>Business settings</h2><p class="panel-subtitle">Keep your public contact details accurate everywhere.</p></div><span class="panel-badge">Configuration</span></div>
+          <form id="settings-form" class="form-grid"><label>Business phone<input name="business_phone" inputmode="tel"></label><label>WhatsApp number<input name="whatsapp_number" inputmode="tel"></label><label>Email<input name="business_email" type="email"></label><label>Instagram URL<input name="instagram_url" type="url"></label><div class="full form-actions"><button class="btn btn-primary" type="submit">Save settings <span>→</span></button><div id="settings-result" class="form-result"></div></div></form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer admin-footer"><div class="container footer-bottom"><span>Private admin area • Keep credentials secret</span><a href="index.html">Public website ↗</a></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>
